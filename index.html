@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>النحو الشامل · 100 سؤال ثانوي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, 'Open Sans', sans-serif;
+        }
+
+        body {
+            background: #0b0b0f;
+            color: #e5e5e5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .app-wrapper {
+            max-width: 650px;
+            width: 100%;
+            background: #14131a;
+            border-radius: 32px 32px 24px 24px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 175, 55, 0.15);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+            border: 1px solid #3f2e1e;
+        }
+
+        /* header: تدرج أرجواني ذهبي أحمر (لكن بألوان تناسب النحو) */
+        .header {
+            background: linear-gradient(165deg, #1e3f4b 0%, #2e4d7a 25%, #3a5ac4 60%, #3d9bf3 85%, #0fc1f1 100%);
+            padding: 22px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(34, 126, 230, 0.3);
+            border-bottom: 3px solid #66d9ff;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px #0f1e2a;
+            color: #e6f0ff;
+            word-break: break-word;
+        }
+
+        .header h1 i {
+            color: #99ebff;
+            margin-left: 8px;
+        }
+
+        .header p {
+            color: #d1f0ff;
+            font-size: 1rem;
+            border-top: 1px dashed #7bb4ff;
+            padding-top: 10px;
+            margin-top: 8px;
+        }
+
+        /* شريط الإعدادات الأفقي */
+        .settings-bar {
+            background: #1c282e;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px 5px;
+            padding: 16px 10px;
+            border-bottom: 2px solid #2e6b9b;
+            box-shadow: inset 0 -2px 0 #1b2b3d;
+        }
+
+        .settings-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+            color: #b0d8f0;
+            font-size: 0.8rem;
+        }
+
+        .settings-item i {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            color: #12a6f3;
+            text-shadow: 0 0 5px #3a6bb0;
+        }
+
+        .settings-item select, .settings-item .toggle-switch {
+            background: #2a383f;
+            border: 1px solid #3a88bb;
+            color: #c3e6fa;
+            border-radius: 40px;
+            padding: 6px 10px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            outline: none;
+            width: 100%;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2a383f;
+            border-radius: 40px;
+            padding: 4px 8px;
+            gap: 5px;
+        }
+
+        .toggle-switch span {
+            font-size: 0.75rem;
+        }
+
+        .toggle-switch input {
+            accent-color: #06aed9;
+            width: 36px;
+            height: 18px;
+        }
+
+        /* tabs */
+        .nav-tabs {
+            display: flex;
+            background: #1a1f25;
+            border-bottom: 1px solid #264e5f;
+        }
+
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 14px 0;
+            font-weight: 600;
+            color: #a0b9c0;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            background: #1d262f;
+        }
+
+        .nav-tab i {
+            margin-left: 6px;
+            font-size: 1.1rem;
+        }
+
+        .nav-tab.active {
+            color: #4ad4f7;
+            border-bottom: 3px solid #06aed9;
+            background: linear-gradient(0deg, #252f38, transparent);
+        }
+
+        /* المحتوى الرئيسي */
+        .content-panel {
+            padding: 20px 16px 25px;
+            background: #12161a;
+            min-height: 500px;
+        }
+
+        /* صفحة السؤال */
+        .question-page {
+            display: block;
+        }
+
+        .stats-page {
+            display: none;
+        }
+
+        .question-counter {
+            color: #77b4eb;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #2b6f7a;
+            padding-bottom: 8px;
+        }
+
+        .difficulty-badge {
+            background: #2a373d;
+            padding: 5px 12px;
+            border-radius: 30px;
+            color: #76beff;
+            font-weight: 500;
+            border: 1px solid #1e84b9;
+            font-size: 0.75rem;
+        }
+
+        .question-text {
+            background: #1f2b2f;
+            padding: 24px 18px;
+            border-radius: 30px;
+            margin: 15px 0 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.6;
+            border: 1px solid #4b8cb9;
+            box-shadow: 0 6px 0 #1c2f3a;
+            color: #c0e0f2;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0 18px;
+        }
+
+        .option-btn {
+            background: #263238;
+            border: 2px solid #4c6e73;
+            color: #d9e6ed;
+            padding: 16px 6px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            word-break: break-word;
+            transition: 0.1s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #181f23;
+        }
+
+        .option-btn.selected {
+            background: #4b6b8b;
+            border-color: #5cc3f7;
+            color: #ffffff;
+            box-shadow: 0 0 0 2px #12a6f3, 0 5px 0 #2e3f51;
+        }
+
+        .option-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #263a3a;
+        }
+
+        /* منطقة الإجابة */
+        .answer-box {
+            background: #1f2b30;
+            border-right: 8px solid #3a9adc;
+            border-radius: 28px;
+            padding: 20px 18px;
+            margin: 20px 0;
+            font-size: 1.05rem;
+            color: #d0e2f0;
+            box-shadow: 0 0 15px #4282ff20;
+            transition: 0.3s;
+        }
+
+        .answer-box.correct-glow {
+            border-right-color: #27ae60;
+            background: #1e3129;
+        }
+
+        .answer-box.wrong-glow {
+            border-right-color: #c0392b;
+            background: #2f2125;
+        }
+
+        .answer-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #63b5f3;
+            margin-bottom: 10px;
+        }
+
+        .explanation {
+            padding: 8px 0 0 12px;
+            font-size: 0.98rem;
+            border-top: 1px solid #326463;
+            margin-top: 12px;
+            color: #a2c2cb;
+            line-height: 1.7;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .nav-btn {
+            background: #27353b;
+            border: none;
+            color: #8ccaff;
+            padding: 15px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            border: 1px solid #4a98c0;
+            box-shadow: 0 5px 0 #1f3038;
+            cursor: pointer;
+            transition: 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #1b2f38;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            transform: none;
+            box-shadow: 0 5px 0 #1f3038;
+            pointer-events: none;
+        }
+
+        /* صفحة الإحصائيات */
+        .stats-card {
+            background: #1d252f;
+            border-radius: 36px;
+            padding: 25px 20px;
+            border: 2px solid #346ba1;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            padding: 15px 5px;
+            border-bottom: 1px solid #457584;
+        }
+
+        .stat-label i {
+            color: #3d8ae6;
+            width: 30px;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #76d2fa;
+        }
+
+        .social-links {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            background: #242f3b;
+            padding: 18px;
+            border-radius: 80px;
+            border: 1px solid #2e84b2;
+        }
+
+        .social-link {
+            color: #6bb8e6;
+            font-size: 1.8rem;
+            transition: 0.2s;
+        }
+
+        .social-link:hover {
+            color: #0fc1f1;
+            transform: scale(1.1);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.85rem;
+            color: #6b7f8f;
+        }
+
+        @media (max-width: 480px) {
+            .question-text { font-size: 1.1rem; padding: 18px 12px; }
+            .option-btn { font-size: 0.9rem; padding: 12px 4px; }
+            .options-grid { gap: 8px; }
+            .header h1 { font-size: 1.8rem; }
+        }
+        @media (max-width: 360px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="header">
+        <h1><i class="fas fa-asterisk"></i> النحو الشامل <i class="fas fa-feather"></i></h1>
+        <p>المرحلة الثانوية · 100 سؤال من المناهج العربية · جامعي</p>
+    </div>
+
+    <!-- شريط الإعدادات -->
+    <div class="settings-bar">
+        <div class="settings-item">
+            <i class="fas fa-sort-amount-down"></i>
+            <select id="questionCountSelect">
+                <option value="10">10 أسئلة</option>
+                <option value="20">20 سؤال</option>
+                <option value="30">30 سؤال</option>
+                <option value="50">50 سؤال</option>
+                <option value="100" selected>100 سؤال</option>
+            </select>
+        </div>
+        <div class="settings-item">
+            <i class="fas fa-clock"></i>
+            <select id="timeLimitSelect">
+                <option value="0">⌛ غير محدود</option>
+                <option value="15">⏱️ 15 دقيقة</option>
+                <option value="30">⏱️ 30 دقيقة</option>
+                <option value="60" selected>⏱️ 60 د</option>
+            </select>
+        </div>
+        <div class="settings-item">
+            <i class="fas fa-layer-group"></i>
+            <select id="difficultySelect">
+                <option value="mixed" selected>🌓 مختلط</option>
+                <option value="easy">🟢 سهل</option>
+                <option value="medium">🟡 متوسط</option>
+                <option value="hard">🔴 صعب</option>
+            </select>
+        </div>
+        <div class="settings-item">
+            <i class="fas fa-lightbulb"></i>
+            <div class="toggle-switch">
+                <span>فوري</span>
+                <input type="checkbox" id="instantAnswerToggle" checked>
+                <span>⏳</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- التبويبات -->
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam"><i class="fas fa-pen"></i> الاختبار</div>
+        <div class="nav-tab" id="tabStats"><i class="fas fa-chart-pie"></i> الإحصائيات</div>
+        <div class="nav-tab" id="tabSettings"><i class="fas fa-sliders-h"></i> الإعدادات</div>
+    </div>
+
+    <div class="content-panel" id="contentPanel">
+        <!-- صفحة الاختبار -->
+        <div id="examPanel">
+            <div class="question-counter" id="qCounter">
+                <span id="currentQNum">1</span> / <span id="totalQNum">100</span>
+                <span class="difficulty-badge" id="difficultyTag">نحو</span>
+            </div>
+            <div id="questionContainer"></div>
+        </div>
+
+        <!-- صفحة الإحصائيات (مخفية) -->
+        <div id="statsPanel" style="display: none;">
+            <div class="stats-card">
+                <div class="stat-row"><span><i class="fas fa-check-circle"></i> الإجابات الصحيحة</span><span class="stat-value" id="statCorrect">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-times-circle"></i> الخاطئة</span><span class="stat-value" id="statWrong">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-star"></i> النسبة</span><span class="stat-value" id="statPercent">0%</span></div>
+                <div class="stat-row"><span><i class="fas fa-clock"></i> الوقت المستخدم</span><span class="stat-value" id="statTime">0 د</span></div>
+            </div>
+            <div class="social-links">
+                <a href="#" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank" class="social-link"><i class="fab fa-telegram"></i></a>
+            </div>
+            <div class="footer-note">أسئلة مستلة من المناهج العربية · النحو الشامل 2025</div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ---------- 100 سؤال نحو شامل (المناهج العربية) · مستويات متنوعة ----------
+    const allQuestions = [
+        // ========== 1-10: مقدمات وأساسيات (سهل) ==========
+        { text: "١. ما تعريف الكلمة في اللغة العربية؟", options: ["أ. ما تركب من ثلاث كلمات", "ب. لفظ وضع لمعنى مفرد", "ج. الجملة المفيدة", "د. ما دل على حدث وزمن"], answer: "ب. لفظ وضع لمعنى مفرد", difficulty: "easy", explanation: "الكلمة: لفظ وضع لمعنى مفرد، وهي إما اسم أو فعل أو حرف. (النحو الوافي, ج1, ص 25)" },
+        { text: "٢. كم أقسام الكلمة في العربية؟", options: ["أ. قسمان: اسم وفعل", "ب. ثلاثة: اسم وفعل وحرف", "ج. أربعة: اسم وفعل وحرف وصفة", "د. خمسة"], answer: "ب. ثلاثة: اسم وفعل وحرف", difficulty: "easy", explanation: "تنقسم الكلمة إلى اسم، وفعل، وحرف. (الكتاب لسيبويه, ج1, ص 12)" },
+        { text: "٣. الاسم المذكر الذي ليس في آخره تاء تأنيث ولا ألف تأنيث هو:", options: ["أ. المؤنث الحقيقي", "ب. المذكر الحقيقي", "ج. المؤنث المجازي", "د. المذكر المجازي"], answer: "ب. المذكر الحقيقي", difficulty: "easy", explanation: "المذكر الحقيقي: ما يدل على ذكر من إنسان أو حيوان، مثل: رجل، أسد. (الأزهرية, ص 44)" },
+        { text: "٤. علامة الرفع الأصلية للفعل المضارع إذا لم يسبق بناصب ولا جازم هي:", options: ["أ. الفتحة", "ب. الضمة", "ج. الكسرة", "د. السكون"], answer: "ب. الضمة", difficulty: "easy", explanation: "يرفع الفعل المضارع الصحيح الآخر بالضمة. (شرح ابن عقيل, ج2, ص 15)" },
+        { text: "٥. أي من أنواع المعارف التالية أخصها وأعرفها؟", options: ["أ. اسم الإشارة", "ب. الضمير", "ج. العلم", "د. الاسم الموصول"], answer: "ب. الضمير", difficulty: "easy", explanation: "الضمير أعرف المعارف لأنه يدل على المتكلم أو المخاطب أو الغائب بذاته. (مغني اللبيب, ص 210)" },
+        { text: "٦. 'مِن' حرف جر يفيد:", options: ["أ. التبعيض فقط", "ب. ابتداء الغاية", "ج. التعليل", "د. كل ما سبق حسب السياق"], answer: "د. كل ما سبق حسب السياق", difficulty: "easy", explanation: "من حرف جر مشترك يفيد: الابتداء (خرجت من البيت)، والتبعيض (من المؤمنين رجال)، والتعليل (مما خطيئاتهم أغرقوا). (المفصل في النحو, ص 231)" },
+        { text: "٧. الجملة التي تبدأ بفعل هي:", options: ["أ. جملة اسمية", "ب. جملة فعلية", "ج. جملة شرطية", "د. جملة خبرية"], answer: "ب. جملة فعلية", difficulty: "easy", explanation: "الجملة الفعلية هي التي تبدأ بفعل (ماضٍ، مضارع، أمر). (النحو الأساسي, ص 67)" },
+        { text: "٨. أي الكلمات التالية معرفة بأل؟", options: ["أ. كتاب", "ب. رجلٌ", "ج. الشمس", "د. قلمُ محمد"], answer: "ج. الشمس", difficulty: "easy", explanation: "(الشمس) دخلت عليها (أل) القمرية، فأصبحت معرفة. (قطر الندى, ص 28)" },
+        { text: "٩. الفعل 'يكتبون' في قوله تعالى: 'وَالَّذِينَ يَكْتُبُونَ الْكِتَابَ' مبني على:", options: ["أ. الضم", "ب. الفتح", "ج. السكون", "د. ثبوت النون"], answer: "د. ثبوت النون", difficulty: "easy", explanation: "الأفعال الخمسة ترفع بثبوت النون وتنصب وتجزم بحذفها. (الألفية, باب الأفعال الخمسة)" },
+        { text: "١٠. 'يا طالبُ العلمِ اجتهد'. كلمة 'طالبُ' في النداء هي:", options: ["أ. منادى مبني على الضم", "ب. منادى منصوب", "ج. منادى مجرور", "د. مفعول به"], answer: "أ. منادى مبني على الضم", difficulty: "easy", explanation: "المنادى العلم المفرد (طالب) يبنى على الضم في محل نصب. (شرح التصريح, ج2, ص 154)" },
+        // ========== 11-20: مرفوعات ومنصوبات (سهل/متوسط) ==========
+        { text: "١١. المبتدأ مرفوع، وخبره مرفوع. مثال ذلك:", options: ["أ. كان الجوُّ جميلاً", "ب. إن الجوَّ جميلٌ", "ج. الجوُّ جميلٌ", "د. ليت الجوََّ جميلٌ"], answer: "ج. الجوُّ جميلٌ", difficulty: "easy", explanation: "الجو مبتدأ مرفوع، جميل خبر مرفوع. (شرح قطر الندى, ص 92)" },
+        { text: "١٢. الفعل الناسخ الذي ينصب المبتدأ ويرفع الخبر هو:", options: ["أ. كان", "ب. إنَّ", "ج. ظنَّ", "د. ليت"], answer: "ب. إنَّ", difficulty: "easy", explanation: "إن وأخواتها (حروف مشبهة بالفعل) تنصب المبتدأ وترفع الخبر. (المفصل, ص 175)" },
+        { text: "١٣. قوله تعالى: {إِنَّ اللّهَ غَفُورٌ رَّحِيمٌ}، إعراب (غفور):", options: ["أ. خبر مرفوع", "ب. خبر إن منصوب", "ج. نعت مرفوع", "د. مبتدأ مرفوع"], answer: "ب. خبر إن منصوب", difficulty: "medium", explanation: "إن تنصب الاسم وترفع الخبر، غفور خبر إن مرفوع (بالضمة). (تفسير البيضاوي, مع إعراب)" },
+        { text: "١٤. في جملة 'كان المطرُ منهمراً'، كلمة (منهمراً) تُعرب:", options: ["أ. خبر كان منصوب", "ب. خبر كان مرفوع", "ج. حال منصوب", "د. تمييز"], answer: "أ. خبر كان منصوب", difficulty: "easy", explanation: "كان وأخواتها ترفع الاسم وتنصب الخبر. (شرح الكفراوي, ص 220)" },
+        { text: "١٥. الأفعال التالية تنصب مفعولين أصلهما مبتدأ وخبر ما عدا:", options: ["أ. ظن", "ب. حسب", "ج. أعطى", "د. خال"], answer: "ج. أعطى", difficulty: "medium", explanation: "أعطى من أفعال العطاء تنصب مفعولين ليس أصلهما مبتدأ وخبر. (ألفية ابن مالك, باب ظن)" },
+        { text: "١٦. المفعول لأجله في 'جئتك طلبَ العلمِ' هو:", options: ["أ. جئتك", "ب. طلبَ", "ج. العلمِ", "د. التاء"], answer: "ب. طلبَ", difficulty: "medium", explanation: "طلبَ: مفعول لأجله منصوب، لأنه يبين سبب المجيء. (النحو التطبيقي, ص 188)" },
+        { text: "١٧. 'سافرتُ بالقطارِ ليلاً'، كلمة (ليلاً) تعرب:", options: ["أ. ظرف زمان منصوب", "ب. مفعول مطلق", "ج. نائب فاعل", "د. مفعول فيه"], answer: "أ. ظرف زمان منصوب", difficulty: "easy", explanation: "ظرف الزمان (ليلًا) منصوب على الظرفية. (قطر الندى, ص 150)" },
+        { text: "١٨. أي الجمل التالية تحتوي على مفعول مطلق؟", options: ["أ. ضربتُ زيداً", "ب. ضربتُ ضرباً", "ج. ضربتُ أمس", "د. ضربتُ في المدرسة"], answer: "ب. ضربتُ ضرباً", difficulty: "easy", explanation: "ضرباً: مفعول مطلق منصوب (مصدر الفعل). (شرح ابن عقيل, ج3, ص 44)" },
+        { text: "١٩. التمييز في 'اشتريتُ رطلاً زيتاً' هو كلمة:", options: ["أ. اشتريت", "ب. رطلاً", "ج. زيتاً", "د. تاء الفاعل"], answer: "ج. زيتاً", difficulty: "medium", explanation: "زيتاً: تمييز منصوب يفسر الرطل. (الكتاب لسيبويه, ج2, ص 189)" },
+        { text: "٢٠. أسلوب الاستثناء التام المثبت: 'حضر الطلابُ إلا محمداً'. إعراب (محمداً):", options: ["أ. بدل", "ب. مستثنى منصوب", "ج. نائب فاعل", "د. مستثنى مجرور"], answer: "ب. مستثنى منصوب", difficulty: "medium", explanation: "إذا كان الكلام تاماً مثبتاً وجب نصب المستثنى. (الأشموني, ج2, ص 310)" },
+        // ========== 21-30: مجرورات وتوابع (متوسط) ==========
+        { text: "٢١. حروف الجر الأصلية هي:", options: ["أ. في، عن، على، منذ", "ب. رب، لولا، كي", "ج. خلا، عدا، حاشا", "د. كل ما سبق"], answer: "أ. في، عن، على، منذ", difficulty: "medium", explanation: "حروف الجر الأصلية: من، إلى، عن، على، في، الباء، اللام، الكاف... منذ، مذ. (النحو الوافي, ج3, ص 25)" },
+        { text: "٢٢. في جملة 'مررتُ بأخيكَ'، الجار والمجرور (بأخيك) في محل:", options: ["أ. رفع فاعل", "ب. نصب مفعول به", "ج. جر مضاف إليه", "د. لا محل له"], answer: "ب. نصب مفعول به", difficulty: "medium", explanation: "شبه الجملة (بأخيك) متعلق بالفعل (مرر) في محل نصب مفعول به لفعل متعد بحرف. (الدرر اللوامع, ص 67)" },
+        { text: "٢٣. الإضافة في 'كتابُ محمدٍ' تفيد:", options: ["أ. التخصيص", "ب. التعريف", "ج. التخفيف", "د. أ و ب معاً"], answer: "د. أ و ب معاً", difficulty: "medium", explanation: "الإضافة تفيد التعريف إن كان المضاف نكرة والمضاف إليه معرفة، وتفيد التخصيص إن كان المضاف إليه نكرة. (شرح التصريح, ج2, ص 88)" },
+        { text: "٢٤. النعت يتبع المنعوت في:", options: ["أ. رفعه فقط", "ب. إعرابه فقط", "ج. إعرابه وتعريفه وتنكيره", "د. كونه مفرداً فقط"], answer: "ج. إعرابه وتعريفه وتنكيره", difficulty: "medium", explanation: "النعت يتبع المنعوت في إعرابه، وفي تعريفه وتنكيره، وفي الإفراد وغيره. (أوضح المسالك, ج3, ص 15)" },
+        { text: "٢٥. أي الجمل التالية بها عطف نسق؟", options: ["أ. جاء محمد ثم سعيد", "ب. سافر زيد وحده", "ج. مررتُ برجلٍ محترمٍ", "د. ضربت زيداً ضرباً"], answer: "أ. جاء محمد ثم سعيد", difficulty: "easy", explanation: "(ثم) حرف عطف، وسعيد معطوف على محمد مرفوع. (شرح ابن عقيل, ج3, ص 110)" },
+        { text: "٢٦. التوكيد اللفظي يكون بـ:", options: ["أ. تكرار اللفظ نفسه", "ب. كلا وكلتا", "ج. نفسه وعينه", "د. جميع"], answer: "أ. تكرار اللفظ نفسه", difficulty: "medium", explanation: "التوكيد اللفظي: إعادة اللفظ الأول (اسماً كان أو فعلاً أو حرفاً أو جملة). (المفصل, ص 290)" },
+        { text: "٢٧. البدل في 'أعجبني الفيلُ خرطومُهُ' هو:", options: ["أ. الفيل", "ب. خرطومه", "ج. أعجبني", "د. الهاء"], answer: "ب. خرطومه", difficulty: "hard", explanation: "خرطومه: بدل اشتمال من الفيل مرفوع. (شرح الكافية, ج3, ص 215)" },
+        { text: "٢٨. 'لا رجلَ في الدار'. إعراب (رجلَ):", options: ["أ. اسم لا مرفوع", "ب. اسم لا منصوب", "ج. اسم لا مبني على الفتح", "د. خبر لا مرفوع"], answer: "ج. اسم لا مبني على الفتح", difficulty: "medium", explanation: "لا النافية للجنس تعمل عمل إن، فتنصب الاسم (إذا كان مضافاً أو شبيهاً بالمضاف يبنى على الفتح). (قطر الندى, ص 200)" },
+        { text: "٢٩. المنادى في 'يا عبدَ اللهِ' إعرابه:", options: ["أ. منادى مضاف منصوب", "ب. منادى مبني على الضم", "ج. منادى مجرور", "د. مفعول به"], answer: "أ. منادى مضاف منصوب", difficulty: "medium", explanation: "المنادى إذا كان مضافاً يكون منصوباً. (شرح ابن عقيل, ج2, ص 280)" },
+        { text: "٣٠. المستثنى في 'ما حضر إلا محمدٌ' إعرابه:", options: ["أ. مستثنى منصوب", "ب. بدل", "ج. فاعل", "د. نائب فاعل"], answer: "ج. فاعل", difficulty: "hard", explanation: "في الاستثناء التام المنفي، يعرب ما بعد إلا حسب موقعه، وهنا (محمد) فاعل. (النحو الأساسي, ص 245)" },
+        // ========== 31-40: أساليب وإنشاء (متوسط) ==========
+        { text: "٣١. أسلوب الشرط: 'إن تدرس تنجح'. فعل الشرط وجوابه في محل:", options: ["أ. رفع", "ب. نصب", "ج. جزم", "د. جر"], answer: "ج. جزم", difficulty: "easy", explanation: "أدوات الشرط الجازمة تجزم فعلين. (الألفية, باب الشرط)" },
+        { text: "٣٢. أي من الأدوات التالية تجزم فعلين؟", options: ["أ. لو", "ب. إذا", "ج. من", "د. لولا"], answer: "ج. من", difficulty: "medium", explanation: "من (شرطية) تجزم فعلين، مثل: من يجتهد ينجح. (شرح ابن الناظم, ص 320)" },
+        { text: "٣٣. 'لولا المطرُ لجفَّ الزرعُ'. كلمة (المطرُ) إعرابها:", options: ["أ. مبتدأ مرفوع", "ب. فاعل مرفوع", "ج. مبتدأ خبره محذوف", "د. نائب فاعل"], answer: "ج. مبتدأ خبره محذوف", difficulty: "hard", explanation: "لولا حرف امتناع لوجود، يليها مبتدأ خبره محذوف وجوباً تقديره موجود. (النحو الوافي, ج4, ص 77)" },
+        { text: "٣٤. أسلوب التعجب القياسي: 'ما أحسنَ العلمَ!'. (أحسن) إعرابه:", options: ["أ. فعل ماض", "ب. اسم تعجب", "ج. فعل مضارع", "د. فعل أمر"], answer: "أ. فعل ماض", difficulty: "medium", explanation: "ما أحسن: (أحسن) فعل ماض للتعجب مبني على الفتح. (شرح التصريح, ج2, ص 444)" },
+        { text: "٣٥. اسم الفاعل من الفعل الثلاثي (كتب) هو:", options: ["أ. كاتب", "ب. مكتوب", "ج. كتابة", "د. يكتب"], answer: "أ. كاتب", difficulty: "easy", explanation: "اسم الفاعل من الثلاثي على وزن (فاعل). (الصرف الميسر, ص 112)" },
+        { text: "٣٦. اسم المفعول من الفعل (أكرم) هو:", options: ["أ. مكرم", "ب. مكرم", "ج. مُكرِم", "د. كريم"], answer: "أ. مكرم (بضم الميم وكسر الراء)", difficulty: "medium", explanation: "اسم المفعول من الرباعي (أفعل) على وزن (مُفعَل). (شذا العرف, ص 98)" },
+        { text: "٣٧. الصفة المشبهة باسم الفاعل من (حَسُنَ) هي:", options: ["أ. حَسَن", "ب. أحسن", "ج. حاسن", "د. حُسْن"], answer: "أ. حَسَن", difficulty: "medium", explanation: "الصفة المشبهة تأتي على وزن (فَعَل) للدلالة على الثبوت. (المفصل في الصرف, ص 155)" },
+        { text: "٣٨. أسلوب المدح: 'نِعْمَ الطالبُ زيدٌ'. الفاعل (الطالب) إعرابه:", options: ["أ. فاعل مرفوع", "ب. مبتدأ", "ج. خبر", "د. تمييز"], answer: "أ. فاعل مرفوع", difficulty: "medium", explanation: "نعم فعل ماض لإنشاء المدح، والفاعل (الطالب) مرفوع. (شرح ابن عقيل, ج3, ص 280)" },
+        { text: "٣٩. أسلوب الذم: 'بئسَ للخونةِ وطناً'. (وطناً) تمييز:", options: ["أ. منصوب", "ب. مجرور", "ج. مرفوع", "د. مبني"], answer: "أ. منصوب", difficulty: "medium", explanation: "التمييز في أسلوبي المدح والذم يكون منصوباً دائماً. (النحو التطبيقي, ص 312)" },
+        { text: "٤٠. العدد المركب (أحد عشر) يعرب:", options: ["أ. مبني على فتح الجزأين", "ب. مبني على السكون", "ج. معرب", "د. مرفوع"], answer: "أ. مبني على فتح الجزأين", difficulty: "medium", explanation: "الأعداد من 11 إلى 19 مبنية على فتح الجزأين في محل رفع أو نصب أو جر. (التمهيد في النحو, ص 266)" },
+        // ========== 41-50: حالات إعرابية وتفصيلات (متوسط/صعب) ==========
+        { text: "٤١. الحال في جملة 'جاء الرجلُ راكباً' إعرابه:", options: ["أ. حال منصوب", "ب. نائب فاعل", "ج. تمييز", "د. مفعول فيه"], answer: "أ. حال منصوب", difficulty: "easy", explanation: "الحال وصف منصوب يبين هيئة الفاعل أو المفعول. (قطر الندى, ص 160)" },
+        { text: "٤٢. التمييز يقع بعد:", options: ["أ. الأعداد", "ب. المقادير", "ج. ما يشبه المقادير", "د. كل ما سبق"], answer: "د. كل ما سبق", difficulty: "medium", explanation: "التمييز يأتي بعد الأعداد (عشرون طالباً)، والمقادير (شبر أرضاً)، وبعد ما يشبهها. (شرح ابن عقيل, ج3, ص 200)" },
+        { text: "٤٣. أي من هذه الكلمات يعرب إعراب المقصور (يناسب بالحركات المقدرة)؟", options: ["أ. قاضٍ", "ب. عصا", "ج. مصطفى", "د. ب و ج معاً"], answer: "د. ب و ج معاً", difficulty: "medium", explanation: "الاسم المقصور (المنتهي بألف) مثل عصا، ومصطفى، تُقدر عليه حركات الإعراب. (الكافية, ص 245)" },
+        { text: "٤٤. المنقوص هو:", options: ["أ. ما آخره ألف", "ب. ما آخره ياء لازمة مكسور ما قبلها", "ج. ما آخره واو", "د. ما آخره ياء مشددة"], answer: "ب. ما آخره ياء لازمة مكسور ما قبلها", difficulty: "medium", explanation: "المنقوص: اسم معرب آخره ياء لازمة مكسور ما قبلها (مثل القاضي). (المفصل في النحو, ص 69)" },
+        { text: "٤٥. إعراب الاسم المنقوص في حالة الرفع:", options: ["أ. بضمة مقدرة على الياء", "ب. بفتحة مقدرة", "ج. بكسرة ظاهرة", "د. بضمة ظاهرة"], answer: "أ. بضمة مقدرة على الياء", difficulty: "medium", explanation: "المنقوص تقدر عليه الضمة والكسرة، وتظهر الفتحة. (شرح التصريح, ج1, ص 145)" },
+        { text: "٤٦. الأفعال الخمسة هي كل فعل مضارع اتصلت به:", options: ["أ. تاء التأنيث", "ب. ألف الاثنين أو واو الجماعة أو ياء المخاطبة", "ج. نون التوكيد", "د. نون النسوة"], answer: "ب. ألف الاثنين أو واو الجماعة أو ياء المخاطبة", difficulty: "easy", explanation: "الأفعال الخمسة: يفعَلان، تَفعَلان، يفعَلون، تَفعَلون، تَفعَلين. (الألفية)" },
+        { text: "٤٧. جزم الفعل المضارع في 'لم يكتبْ' علامته:", options: ["أ. حذف النون", "ب. السكون", "ج. الفتحة", "د. الكسرة"], answer: "ب. السكون", difficulty: "easy", explanation: "الفعل المضارع الصحيح الآخر يجزم بالسكون. (شرح الكفراوي, ص 310)" },
+        { text: "٤٨. نصب الفعل المضارع في 'لن أقولَ إلا الحق' علامته:", options: ["أ. الفتحة", "ب. السكون", "ج. الضمة", "د. حذف النون"], answer: "أ. الفتحة", difficulty: "easy", explanation: "ينصب المضارع بالفتحة إذا كان صحيح الآخر. (قطر الندى, ص 182)" },
+        { text: "٤٩. الفعل المعتل الآخر (يدعو) في جزمه (لم يدعُ) علامة جزمه:", options: ["أ. السكون", "ب. حذف حرف العلة", "ج. الفتحة", "د. الكسرة"], answer: "ب. حذف حرف العلة", difficulty: "medium", explanation: "الفعل المعتل الآخر يجزم بحذف حرف العلة. (شرح ابن عقيل, ج2, ص 35)" },
+        { text: "٥٠. 'الطالبان المجتهدان ناجحان'. كلمة (المجتهدان) تُعرب:", options: ["أ. نعت مرفوع بالألف", "ب. بدل", "ج. خبر", "د. توكيد"], answer: "أ. نعت مرفوع بالألف", difficulty: "medium", explanation: "المجتهدان نعت للطالبان مرفوع وعلامة رفعه الألف لأنه مثنى. (النحو الأساسي, ص 127)" },
+        // ========== 51-60: نواسخ، كان وأخواتها، إن وأخواتها (متوسط) ==========
+        { text: "٥١. كان وأخواتها تدخل على الجملة الاسمية فـ:", options: ["أ. تنصب المبتدأ وترفع الخبر", "ب. ترفع المبتدأ وتنصب الخبر", "ج. تنصب الجزأين", "د. ترفع الجزأين"], answer: "ب. ترفع المبتدأ وتنصب الخبر", difficulty: "easy", explanation: "كان وأخواتها ترفع المبتدأ ويسمى اسمها، وتنصب الخبر ويسمى خبرها. (المفصل, ص 177)" },
+        { text: "٥٢. أي من الأفعال التالية من أخوات (كان) ويعمل عملها؟", options: ["أ. صار", "ب. ليس", "ج. أصبح", "د. جميع ما ذكر"], answer: "د. جميع ما ذكر", difficulty: "easy", explanation: "أخوات كان: أصبح، أمسى، أضحى، ظل، بات، صار، ليس، مازال، ما انفك... (شرح ابن عقيل, ج1, ص 340)" },
+        { text: "٥٣. قوله تعالى: {وَأَصْبَحَ الَّذِينَ تَمَنَّوُا الْمَوْتَ}، إعراب (الذين):", options: ["أ. اسم أصبح مرفوع", "ب. خبر أصبح منصوب", "ج. فاعل", "د. مبتدأ"], answer: "أ. اسم أصبح مرفوع", difficulty: "medium", explanation: "الذين اسم موصول مبني في محل رفع اسم أصبح. (إعراب القرآن للدعاس, ج2, ص 114)" },
+        { text: "٥٤. ما الحرف الناسخ الذي يشبه الفعل ويدخل على الجملة الاسمية فينصب المبتدأ ويرفع الخبر؟", options: ["أ. كان", "ب. إنَّ", "ج. ليت", "د. ب و ج معاً"], answer: "د. ب و ج معاً", difficulty: "medium", explanation: "إن وأخواتها (حروف مشبهة بالفعل) وكذلك ليت، لعل، كأن، لكن. (الألفية)" },
+        { text: "٥٥. 'كأنَّ الجنديَ أسدٌ'. إعراب (أسدٌ):", options: ["أ. خبر كأن مرفوع", "ب. اسم كأن منصوب", "ج. مبتدأ مرفوع", "د. نعت"], answer: "أ. خبر كأن مرفوع", difficulty: "medium", explanation: "كأن حرف نصب وتشديد، تنصب الاسم وترفع الخبر. (النحو الوافي, ج2, ص 415)" },
+        { text: "٥٦. ظلَّ المريضُ نائماً. كلمة (نائماً) إعراب:", options: ["أ. خبر ظل منصوب", "ب. اسم ظل مرفوع", "ج. حال", "د. تمييز"], answer: "أ. خبر ظل منصوب", difficulty: "easy", explanation: "ظل من أخوات كان، ترفع الاسم وتنصب الخبر. (شرح التصريح, ج1, ص 390)" },
+        { text: "٥٧. 'ليسَ الكسولُ محبوباً'. اسم (ليس) هو:", options: ["أ. الكسول", "ب. محبوباً", "ج. تاء التأنيث", "د. ضمير مستتر"], answer: "أ. الكسول", difficulty: "easy", explanation: "اسم ليس مرفوع (الكسول)، وخبرها منصوب (محبوباً). (النحو الأساسي, ص 157)" },
+        { text: "٥٨. إعراب 'لا إلهَ إلا الله':", options: ["أ. لا نافية للجنس، إله اسمها مبني على الفتح، إلا أداة استثناء، الله بدل", "ب. لا حرف نفي، إله مبتدأ، الله خبر", "ج. لا حرف عطف، إله مجرور", "d. لا نافية للوحدة"], answer: "أ. لا نافية للجنس، إله اسمها مبني على الفتح، إلا أداة استثناء، الله بدل", difficulty: "hard", explanation: "لا نافية للجنس تعمل عمل إن، إله اسم لا مبني على الفتح في محل نصب، إلا أداة استثناء، الله بدل من اسم لا مرفوع. (شرح الكافية, ج2, ص 550)" },
+        { text: "٥٩. 'ما زالَ المطرُ منهمراً'. (منهمراً) إعرابه:", options: ["أ. خبر ما زال منصوب", "ب. اسم ما زال مرفوع", "ج. حال", "د. تمييز"], answer: "أ. خبر ما زال منصوب", difficulty: "medium", explanation: "ما زال من أخوات كان، ترفع الاسم وتنصب الخبر. (النحو الوافي, ج3, ص 122)" },
+        { text: "٦٠. 'ليت الشبابَ يعودُ'. إعراب (الشباب):", options: ["أ. اسم ليت منصوب", "ب. خبر ليت مرفوع", "ج. فاعل", "د. مفعول به"], answer: "أ. اسم ليت منصوب", difficulty: "medium", explanation: "ليت حرف ناسخ ينصب الاسم ويرفع الخبر. (شرح ابن عقيل, ج1, ص 405)" },
+        // ========== 61-70: مبني ومعرب، أفعال خاصة (متوسط) ==========
+        { text: "٦١. 'الأفعال كلها مبنية ما عدا' :", options: ["أ. الماضي", "ب. الأمر", "ج. المضارع", "د. المضارع إذا اتصلت به نون التوكيد"], answer: "ج. المضارع", difficulty: "easy", explanation: "الفعل الماضي مبني، والأمر مبني، والمضارع معرب إلا إذا اتصلت به نون التوكيد أو نون النسوة. (قطر الندى, ص 45)" },
+        { text: "٦٢. الفعل الماضي مبني على الفتح في:", options: ["أ. جميع حالاته", "ب. إذا لم يتصل به شيء", "ج. إذا اتصلت به واو الجماعة", "د. ب و ج معاً"], answer: "د. ب و ج معاً", difficulty: "medium", explanation: "الماضي يبنى على الفتح إذا لم يتصل به شيء، وإذا اتصلت به تاء التأنيث، أو ألف الاثنين. (النحو الأساسي, ص 92)" },
+        { text: "٦٣. فعل الأمر مبني دائماً على:", options: ["أ. الفتح", "ب. الضم", "ج. ما يجزم به مضارعه", "د. السكون أو حذف النون أو حذف العلة"], answer: "د. السكون أو حذف النون أو حذف العلة", difficulty: "medium", explanation: "يبني فعل الأمر على السكون (إن كان صحيحاً)، أو حذف النون (إذا كان من الأفعال الخمسة)، أو حذف حرف العلة. (شرح التصريح, ج1, ص 300)" },
+        { text: "٦٤. 'يَا أَيُّهَا الَّذِينَ آمَنُوا' (أي) هنا تعرب:", options: ["أ. منادى مبني على الضم", "ب. نعت", "ج. بدل", "د. اسم موصول"], answer: "أ. منادى مبني على الضم", difficulty: "hard", explanation: "أي: منادى مبني على الضم في محل نصب، وهي نكرة مقصودة. (إعراب القرآن, ج4, ص 223)" },
+        { text: "٦٥. أسماء الشرط الجازمة (من، ما، مهما) تعرب حسب:", options: ["أ. موقعها من الجملة", "ب. أنها ظروف", "ج. أنها حروف", "د. أنها أفعال"], answer: "أ. موقعها من الجملة", difficulty: "medium", explanation: "أسماء الشرط تعرب على حسب السياق: مبتدأ، مفعول به، ظرف... إلخ. (شرح ابن عقيل, ج3, ص 190)" },
+        { text: "٦٦. 'مهما تفعلوا من خيرٍ تجدوه'. إعراب (مهما):", options: ["أ. اسم شرط جازم مبتدأ", "ب. ظرف زمان", "ج. حرف", "د. مفعول مطلق"], answer: "أ. اسم شرط جازم مبتدأ", difficulty: "hard", explanation: "مهما هنا مبتدأ، وجملة الشرط خبر. (شرح الكافية, ج4, ص 75)" },
+        { text: "٦٧. 'حضرَ المعلمونَ إلا معلماً'. (معلماً) إعرابها:", options: ["أ. مستثنى منصوب", "ب. بدل", "ج. نعت", "د. مفعول به"], answer: "أ. مستثنى منصوب", difficulty: "easy", explanation: "استثناء تام مثبت، فينصب المستثنى. (النحو الوافي, ج3, ص 210)" },
+        { text: "٦٨. 'ما نجحَ إلا المجتهدُ'. إعراب (المجتهد):", options: ["أ. فاعل مرفوع", "ب. مستثنى منصوب", "ج. مبتدأ", "d. خبر"], answer: "أ. فاعل مرفوع", difficulty: "medium", explanation: "الاستثناء مفرغ، فما بعد إلا يعرب حسب موقعه. (المفصل, ص 335)" },
+        { text: "٦٩. المصدر المؤول من (أن والفعل) في 'يسرني أن تنجحَ' في محل:", options: ["أ. رفع فاعل", "ب. نصب مفعول به", "ج. جر", "د. رفع مبتدأ"], answer: "أ. رفع فاعل", difficulty: "hard", explanation: "أن تنجح: مصدر مؤول (نجاحُك) فاعل لـيسرني. (النحو التطبيقي, ص 420)" },
+        { text: "٧٠. كم الخبرية في 'كم كتابٍ قرأتَ' تعرب:", options: ["أ. مبتدأ", "ب. خبر", "ج. مفعول به", "د. تمييز"], answer: "أ. مبتدأ", difficulty: "hard", explanation: "كم الخبرية اسم مبهم يحتاج إلى تمييز، وهي مبتدأ، والتمييز مجرور. (شرح التصريح, ج2, ص 480)" },
+        // ========== 71-80: أحكام خاصة ومتفرقات (صعب) ==========
+        { text: "٧١. الحروف التي تشبه ليس (أحرف النفي) وتعمل عملها هي:", options: ["أ. ما، لا، لات، إنْ", "ب. هل، بل", "ج. لكن، كأن", "د. لعل، ليت"], answer: "أ. ما، لا، لات، إنْ", difficulty: "hard", explanation: "ما الحجازية ولا النافية ولات وإن النافية تعمل عمل ليس بشرط. (الأشموني, ج1, ص 298)" },
+        { text: "٧٢. 'ما طالعٌ أنت الدرسَ'. إعراب (أنت):", options: ["أ. اسم ما مرفوع", "ب. ضمير فصل", "ج. مبتدأ", "د. خبر ما"], answer: "ب. ضمير فصل", difficulty: "hard", explanation: "أنت هنا ضمير فصل لا محل له من الإعراب. (شرح ابن عقيل, ج2, ص 110)" },
+        { text: "٧٣. يجوز في خبر إن وأخواتها أن يتقدم على اسمها إذا كان الخبر:", options: ["أ. جملة", "ب. شبه جملة", "ج. مفرداً", "د. أ و ب"], answer: "د. أ و ب", difficulty: "hard", explanation: "يجوز تقديم خبر إن (إذا كان جملة أو شبه جملة) على اسمها. (النحو الوافي, ج2, ص 440)" },
+        { text: "٧٤. في قوله تعالى: {إِنَّ فِي ذَلِكَ لَعِبْرَةً}، كلمة (في) وما بعدها في محل:", options: ["أ. نصب اسم إن", "ب. رفع خبر إن", "ج. جر", "د. رفع مبتدأ"], answer: "ب. رفع خبر إن", difficulty: "hard", explanation: "شبه الجملة (في ذلك) في محل رفع خبر إن مقدم، واسمها (لعبرة) مؤخر. (إعراب القرآن, ج5, ص 89)" },
+        { text: "٧٥. يجوز في اسم (لا) النافية للجنس أن يكون مضافاً أو شبيهاً بالمضاف، وفي هذه الحالة:", options: ["أ. يبنى على الفتح", "ب. ينصب", "ج. يجر", "د. يرفع"], answer: "ب. ينصب", difficulty: "hard", explanation: "إذا كان اسم لا مضافاً أو شبيهاً بالمضاف فإنه ينصب ولا يبنى. (قطر الندى, ص 202)" },
+        { text: "٧٦. 'لا طالبَ علمٍ مهملٌ'. إعراب (طالب):", options: ["أ. اسم لا مبني على الفتح", "ب. اسم لا منصوب", "ج. مبتدأ", "د. خبر"], answer: "ب. اسم لا منصوب", difficulty: "hard", explanation: "لأنه مضاف، فينصب. (شرح ابن الناظم, ص 290)" },
+        { text: "٧٧. المفعول معه هو:", options: ["أ. اسم فضلة يذكر لبيان من فُعل معه الفعل", "ب. اسم بعد واو بمعنى (مع)", "ج. أ و ب معاً", "د. مفعول به"], answer: "ج. أ و ب معاً", difficulty: "medium", explanation: "المفعول معه اسم منصوب بعد واو بمعنى (مع) لبيان من فُعل معه الفعل. (النحو الأساسي, ص 205)" },
+        { text: "٧٨. 'سرتُ والنيلَ'. كلمة (النيل) إعراب:", options: ["أ. مفعول معه منصوب", "ب. معطوف", "ج. بدل", "د. مفعول به"], answer: "أ. مفعول معه منصوب", difficulty: "medium", explanation: "الواو للمعية، النيل مفعول معه منصوب. (شرح التصريح, ج2, ص 208)" },
+        { text: "٧٩. الفرق بين التمييز والحال أن:", options: ["أ. التمييز جامد، والحال مشتق غالباً", "ب. الحال يبين هيئة الفاعل، والتمييز يبين المبهم", "ج. كلاهما صحيح", "د. كلاهما منصوب"], answer: "ج. كلاهما صحيح", difficulty: "medium", explanation: "التمييز يزيل الإبهام، والحال يبين الهيئة. (النحو الوافي, ج3, ص 280)" },
+        { text: "٨٠. المصدر المؤول في 'عجبتُ من أن تنجحَ' في محل:", options: ["أ. رفع", "ب. نصب", "ج. جر", "د. لا محل"], answer: "ج. جر", difficulty: "hard", explanation: "أن تنجح: مصدر مؤول (نجاحك) في محل جر بحرف الجر (من). (المفصل, ص 380)" },
+        // ========== 81-90: إعراب القرآن والشواهد (صعب) ==========
+        { text: "٨١. قوله تعالى: {وَإِنَّ كُلًّا لَّمَّا لَيُوَفِّيَنَّهُمْ}. إعراب (كلاً):", options: ["أ. اسم إن منصوب", "ب. خبر إن مرفوع", "ج. مفعول به", "د. نائب فاعل"], answer: "أ. اسم إن منصوب", difficulty: "hard", explanation: "إن هنا ناسخة، واسمها (كلاً) منصوب. (البيان في إعراب القرآن, ص 312)" },
+        { text: "٨٢. 'يَا لَيْتَنِي كُنْتُ مَعَهُمْ'. (ليتني) أصلها:", options: ["أ. ليت + نون الوقاية + ياء المتكلم", "ب. ليت + ياء", "ج. ليت + نون التوكيد", "د. ليت + نون النسوة"], answer: "أ. ليت + نون الوقاية + ياء المتكلم", difficulty: "medium", explanation: "نون الوقاية تحمي الفعل أو الحرف من الكسر. (شرح الكافية, ج3, ص 405)" },
+        { text: "٨٣. إعراب (سبحان) في 'سبحان الله' هو:", options: ["أ. مفعول مطلق", "ب. مفعول به", "ج. مصدر", "د. مبتدأ"], answer: "أ. مفعول مطلق", difficulty: "hard", explanation: "سبحان مصدر لا فعل له من لفظه، وهو مفعول مطلق لفعل محذوف تقديره (أُسبِّح). (النحو الوافي, ج4, ص 190)" },
+        { text: "٨٤. 'حاشا للهِ' كلمة (حاشا) هنا:", options: ["أ. حرف جر", "ب. فعل", "ج. اسم", "د. ظرف"], answer: "أ. حرف جر", difficulty: "hard", explanation: "حاشا قد تكون حرف جر (شبهت بــ عدا وخلا) وما بعدها مجرور. (المغني, ص 135)" },
+        { text: "٨٥. 'اللهمَّ' أصلها وعلامة بنائها:", options: ["أ. الله + مَّ مشددة، مبنية على الفتح", "ب. الله + الميم عوضاً عن حرف النداء، مبنية على الضم", "ج. منادى مبني", "د. الله + ميم الجمع"], answer: "ب. الله + الميم عوضاً عن حرف النداء، مبنية على الضم", difficulty: "hard", explanation: "اللهم: منادى مبني على الضم، والميم عوضاً عن حرف النداء. (شرح التصريح, ج2, ص 170)" },
+        { text: "٨٦. نون التوكيد الثقيلة والخفيفة تدخل على:", options: ["أ. الأسماء", "ب. الأفعال", "ج. الحروف", "د. ب و ج"], answer: "ب. الأفعال", difficulty: "medium", explanation: "توكيد الفعل بالنون: تدخل على المضارع والأمر. (الألفية, باب التوكيد)" },
+        { text: "٨٧. 'لأفعلنَّ' اللام تسمى:", options: ["أ. لام الابتداء", "ب. لام القسم", "ج. لام الأمر", "د. لام الجحود"], answer: "ب. لام القسم", difficulty: "medium", explanation: "لام القسم تدخل على الفعل المضارع وتؤكده بنون التوكيد. (المفصل, ص 455)" },
+        { text: "٨٨. 'لولا أنتم لكنا مؤمنين'. (أنتم) إعرابها:", options: ["أ. مبتدأ", "ب. فاعل", "ج. اسم لولا", "د. نائب فاعل"], answer: "ج. اسم لولا", difficulty: "hard", explanation: "لولا حرف امتناع لوجود، يليها مبتدأ خبره محذوف. (النحو الأساسي, ص 329)" },
+        { text: "٨٩. 'كلُّ الطلابِ مجتهدٌ'. إعراب (كل):", options: ["أ. مبتدأ مرفوع", "ب. توكيد معنوي", "ج. نعت", "د. بدل"], answer: "أ. مبتدأ مرفوع", difficulty: "medium", explanation: "كل مبتدأ، والطلاب مضاف إليه، ومجتهد خبر. (شرح ابن عقيل, ج3, ص 50)" },
+        { text: "٩٠. 'أجمعون' في 'جاء القومُ أجمعونَ' تعرب:", options: ["أ. توكيد معنوي مرفوع بالواو", "ب. نعت", "ج. بدل", "د. خبر"], answer: "أ. توكيد معنوي مرفوع بالواو", difficulty: "medium", explanation: "أجمعون توكيد للقوم مرفوع وعلامة رفعه الواو. (النحو الوافي, ج3, ص 172)" },
+        // ========== 91-100: متنوعة صعبة وختامية ==========
+        { text: "٩١. 'ما أحسنَ زيداً!' أسلوب تعجب، وفاعل (أحسن) هو:", options: ["أ. ضمير مستتر تقديره هو", "ب. زيداً", "ج. ما", "د. الواو"], answer: "أ. ضمير مستتر تقديره هو", difficulty: "hard", explanation: "فعل التعجب (أحسن) يرفع فاعلاً مستتراً يعود على (ما). (شرح الكافية, ج4, ص 312)" },
+        { text: "٩٢. الممنوع من الصرف (الممنوع من التنوين) يجر بالفتحة نيابة عن الكسرة إذا لم يضف ولم يعرف بأل. مثال:", options: ["أ. مساجدَ", "ب. أحمدَ", "ج. صحراءَ", "د. كل ما سبق"], answer: "د. كل ما سبق", difficulty: "medium", explanation: "كل هذه أمثلة ممنوعة من الصرف. (قطر الندى, ص 212)" },
+        { text: "٩٣. مررت بأحمدَ. لماذا جرت (أحمد) بالفتحة؟", options: ["أ. لأنه ممنوع من الصرف للعلمية ووزن الفعل", "ب. لأنه اسم علم", "ج. لأنه مضاف", "د. لأنه منقوص"], answer: "أ. لأنه ممنوع من الصرف للعلمية ووزن الفعل", difficulty: "medium", explanation: "أحمد ممنوع من الصرف للعلمية ووزن الفعل (أفعل). (النحو الأساسي, ص 351)" },
+        { text: "٩٤. الفعل (استخرج) وزنه:", options: ["أ. استفعل", "ب. افتعل", "ج. انفعل", "د. تفعل"], answer: "أ. استفعل", difficulty: "easy", explanation: "استفعل: السين والتاء زائدتان، أصل الفعل (خرج). (الصرف الميسر, ص 203)" },
+        { text: "٩٥. المصدر الصناعي من (حر) هو:", options: ["أ. حرية", "ب. حري", "ج. حرارة", "د. حران"], answer: "أ. حرية", difficulty: "easy", explanation: "المصدر الصناعي: ياء مشددة + تاء تأنيث. (النحو التطبيقي, ص 512)" },
+        { text: "٩٦. اسم التفضيل من الفعل (طال) هو:", options: ["أ. أطول", "ب. طائل", "ج. طويل", "د. طال"], answer: "أ. أطول", difficulty: "medium", explanation: "اسم التفضيل على وزن (أفعل) للثلاثي. (شذا العرف, ص 176)" },
+        { text: "٩٧. 'الكتابُ قرأتُهُ'. إعراب الهاء في (قرأته):", options: ["أ. ضمير متصل مبني في محل نصب مفعول به", "ب. ضمير في محل رفع", "ج. حرف", "د. نائب فاعل"], answer: "أ. ضمير متصل مبني في محل نصب مفعول به", difficulty: "medium", explanation: "الهاء تعود على الكتاب، وهي مفعول به مقدم. (شرح ابن عقيل, ج3, ص 330)" },
+        { text: "٩٨. اسم الفعل (هيهات) بمعنى (بَعُدَ) وهو:", options: ["أ. مبني على الفتح", "ب. معرب", "ج. منصوب", "د. مجرور"], answer: "أ. مبني على الفتح", difficulty: "hard", explanation: "أسماء الأفعال مبنية دائماً، (هيهات) اسم فعل ماض. (النحو الوافي, ج5, ص 86)" },
+        { text: "٩٩. العدد (12) في قولك: (عندي اثنتا عشرةَ فتاةً). كلمة (اثنتا) إعرابها:", options: ["أ. مبتدأ مرفوع بالألف", "ب. فاعل مرفوع", "ج. خبر", "د. نعت"], answer: "أ. مبتدأ مرفوع بالألف", difficulty: "hard", explanation: "اثنتا عشرة: العدد المركب مبني على فتح الجزأين، اثنتا: جزء مبني على الفتح في محل رفع مبتدأ. (النحو الأساسي, ص 406)" },
+        { text: "١٠٠. أسلوب الاختصاص: 'نحنُ -العربَ- أمة كريمة'. كلمة (العرب) إعراب:", options: ["أ. مفعول به لفعل محذوف تقديره أخص", "ب. بدل", "ج. نعت", "د. توكيد"], answer: "أ. مفعول به لفعل محذوف تقديره أخص", difficulty: "hard", explanation: "في الاختصاص، يأتي ضمير المتكلم ثم اسم منصوب بفعل محذوف (أخص). (شرح الكافية, ج4, ص 445)" }
+    ];
+
+    // دالة التصفية حسب المستوى
+    function filterQuestionsByDifficulty(level, maxCount) {
+        let filtered = level === 'mixed' ? allQuestions : allQuestions.filter(q => q.difficulty === level);
+        // إرجاع أول maxCount سؤال فقط
+        return filtered.slice(0, maxCount);
+    }
+
+    // المتغيرات العامة
+    let currentDifficulty = 'mixed';
+    let currentCount = parseInt(document.getElementById('questionCountSelect').value);
+    let questionList = filterQuestionsByDifficulty(currentDifficulty, currentCount);
+    let currentIndex = 0;
+    let userAnswers = new Array(questionList.length).fill(null);
+    let examStarted = Date.now();
+    let instantEnabled = true;
+
+    const qContainer = document.getElementById('questionContainer');
+    const qCounterSpan = document.getElementById('currentQNum');
+    const totalQSpan = document.getElementById('totalQNum');
+    const difficultyTag = document.getElementById('difficultyTag');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const tabSettings = document.getElementById('tabSettings');
+    const examPanel = document.getElementById('examPanel');
+    const statsPanel = document.getElementById('statsPanel');
+    const instantToggle = document.getElementById('instantAnswerToggle');
+    const countSelect = document.getElementById('questionCountSelect');
+    const timeSelect = document.getElementById('timeLimitSelect');
+    const diffSelect = document.getElementById('difficultySelect');
+
+    function renderQuestion() {
+        if (!questionList.length) {
+            qContainer.innerHTML = '<div class="question-text">لا توجد أسئلة بهذا المستوى. غيِّر الخيارات.</div>';
+            return;
+        }
+        let q = questionList[currentIndex];
+        let selected = userAnswers[currentIndex];
+        let html = `<div class="question-text">${q.text}</div>`;
+        html += `<div class="options-grid">`;
+        q.options.forEach((opt, idx) => {
+            let cls = 'option-btn';
+            if (selected === opt) cls += ' selected';
+            html += `<div class="${cls}" data-opt="${opt}">${opt}</div>`;
+        });
+        html += `</div>`;
+
+        if (instantEnabled && selected) {
+            let isCorrect = (selected === q.answer);
+            let status = isCorrect ? '✅ إجابة صحيحة' : '❌ إجابة خاطئة';
+            html += `<div class="answer-box ${isCorrect ? 'correct-glow' : 'wrong-glow'}">`;
+            html += `<div class="answer-title">${status} · الإجابة الصحيحة: ${q.answer}</div>`;
+            html += `<div class="explanation"><i class="fas fa-info-circle" style="color: #63b5f3;"></i> ${q.explanation || 'شرح من النص'}</div>`;
+            html += `</div>`;
+        } else if (selected && !instantEnabled) {
+            html += `<div class="answer-box" style="background:#1e2a2f;">✓ تم التحديد. فعِّل العرض الفوري لرؤية التفاصيل.</div>`;
+        }
+
+        html += `<div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}><i class="fas fa-chevron-right"></i> السابق</button>
+            <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-left"></i> التالي</button>
+        </div>`;
+        qContainer.innerHTML = html;
+
+        qCounterSpan.innerText = questionList.length ? currentIndex + 1 : 0;
+        totalQSpan.innerText = questionList.length;
+        difficultyTag.innerText = 'نحو';
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                let opt = e.currentTarget.dataset.opt;
+                userAnswers[currentIndex] = opt;
+                renderQuestion();
+            });
+        });
+
+        document.getElementById('prevBtn')?.addEventListener('click', () => {
+            if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+        });
+        document.getElementById('nextBtn')?.addEventListener('click', () => {
+            if (currentIndex < questionList.length - 1) { currentIndex++; renderQuestion(); }
+        });
+    }
+
+    function refreshStats() {
+        let c = userAnswers.filter((ans, i) => ans === questionList[i]?.answer).length;
+        let w = userAnswers.filter(ans => ans !== null).length - c;
+        document.getElementById('statCorrect').innerText = c;
+        document.getElementById('statWrong').innerText = w;
+        let total = c + w;
+        document.getElementById('statPercent').innerText = total ? ((c / total) * 100).toFixed(1) + '%' : '0%';
+        document.getElementById('statTime').innerText = Math.floor((Date.now() - examStarted) / 60000) + ' د';
+    }
+
+    // تحديث القائمة عند تغيير العدد أو المستوى
+    function rebuildQuestionList() {
+        currentDifficulty = diffSelect.value;
+        currentCount = parseInt(countSelect.value);
+        questionList = filterQuestionsByDifficulty(currentDifficulty, currentCount);
+        currentIndex = 0;
+        userAnswers = new Array(questionList.length).fill(null);
+        if (questionList.length === 0) {
+            qContainer.innerHTML = '<div class="question-text">لا توجد أسئلة لهذا المستوى. غيِّر الخيارات.</div>';
+            qCounterSpan.innerText = '0';
+            totalQSpan.innerText = '0';
+        } else {
+            renderQuestion();
+        }
+    }
+
+    instantToggle.addEventListener('change', (e) => {
+        instantEnabled = e.target.checked;
+        if (questionList.length) renderQuestion();
+    });
+
+    diffSelect.addEventListener('change', rebuildQuestionList);
+    countSelect.addEventListener('change', rebuildQuestionList);
+
+    tabExam.addEventListener('click', () => {
+        tabExam.classList.add('active'); tabStats.classList.remove('active'); tabSettings.classList.remove('active');
+        examPanel.style.display = 'block'; statsPanel.style.display = 'none';
+        if (questionList.length) renderQuestion();
+    });
+
+    tabStats.addEventListener('click', () => {
+        tabExam.classList.remove('active'); tabStats.classList.add('active'); tabSettings.classList.remove('active');
+        examPanel.style.display = 'none'; statsPanel.style.display = 'block';
+        refreshStats();
+    });
+
+    tabSettings.addEventListener('click', () => {
+        tabExam.classList.remove('active'); tabStats.classList.remove('active'); tabSettings.classList.add('active');
+        examPanel.style.display = 'block'; statsPanel.style.display = 'none';
+        alert('يمكنك تغيير عدد الأسئلة ومستوى الصعوبة من الشريط العلوي.');
+    });
+
+    // بدء التشغيل
+    totalQSpan.innerText = questionList.length;
+    renderQuestion();
+})();
+</script>
+
+</body></html>
